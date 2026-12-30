@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    
+    <style>
+      body {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <title>Personal security portfolio</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap"
+    />
+    <style>
+
+      /*  Colors and fonts  */
+      :root {
+        --bg: #000;
+        --panel: #0f1014;
+        --fg: #eef2f4;
+        --mute: #a2a8b3;
+        --line: #2a2c36;
+        --accent: #3ff0e0;
+        --todo: #b9a2ff;
+        --aqua: #3ff0e0;
+        --violet: #a78bfa;
+        --ink: #000;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+        --sans: "IBM Plex Sans", system-ui, sans-serif;
+        color-scheme: dark;
+      }
+
+      /*  Page layout  */
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font: 16px/1.65 var(--sans);
+      }
+      .wrap {
+        max-width: 880px;
+        margin: auto;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      header {
+        padding-block: 40px 16px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--mono);
+        line-height: 1.25;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.9rem;
+      }
+      header p {
+        margin: 4px 0 0;
+        color: var(--mute);
+      }
+      nav {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        z-index: 2;
+      }
+      nav .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+      }
+      nav a {
+        font: 14px var(--mono);
+        color: var(--mute);
+        text-decoration: none;
+        padding: 10px 0;
+        border-bottom: 2px solid transparent;
+      }
+      nav a[aria-current] {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      a {
+        color: var(--accent);
+      }
+      main {
+        padding-block: 24px 64px;
+      }
+      h2 {
+        margin: 8px 0 0;
+        font-size: 1.5rem;
+      }
+      h3 {
+        margin: 24px 0 4px;
+        font-size: 1.05rem;
+      }
+      .hex {
+        font: 12px var(--mono);
+        color: var(--mute);
+        margin: 4px 0 24px;
+        overflow-wrap: anywhere;
+      }
+      .lead {
+        font-size: 1.25rem;
+      }
+      .ph {
+        color: var(--todo);
+      }
+      .meta {
+        font: 13px var(--mono);
+        color: var(--mute);
+        margin: 0;
+      }
+      .entry {
+        border-top: 1px solid var(--line);
+        padding-block: 4px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .card h3 {
+        margin-top: 4px;
+      }
+      dt {
+        font: 12px var(--mono);
+        color: var(--accent);
+        margin-top: 10px;
+      }
+      dd {
+        margin: 0;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0;
+        list-style: none;
+      }
+      .chips li {
+        border: 1px solid var(--line);
+        padding: 2px 10px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      figure {
+        margin: 0;
+      }
+      .frame {
+        aspect-ratio: 4/3;
+        display: grid;
+        place-items: center;
+        border: 1px dashed var(--line);
+        background: var(--panel);
+        color: var(--mute);
+        font-family: var(--mono);
+      }
+
+      /*  Header banner  */
+      .band {
+        background: #000;
+        border-bottom: 3px solid;
+        border-image: linear-gradient(
+            90deg,
+            var(--aqua),
+            var(--violet),
+            var(--aqua)
+          )
+          1;
+      }
+      .band h1,
+      .band h1 .ph {
+        color: var(--aqua);
+        border: 0;
+      }
+      .band header p {
+        color: var(--violet);
+      }
+
+      /*  Animations  */
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: scale(0.94);
+        }
+      }
+      section > * {
+        animation: rise 0.5s ease both;
+      }
+      section > :nth-child(3) {
+        animation-delay: 0.08s;
+      }
+      section > :nth-child(4) {
+        animation-delay: 0.16s;
+      }
+      section > :nth-child(n + 5) {
+        animation-delay: 0.24s;
+      }
+
+      /*  About Me photo  */
+      .intro {
+        display: flex;
+        flex-wrap: wrap-reverse;
+        gap: 24px;
+        align-items: center;
+      }
+      .intro > div:first-child {
+        flex: 1 1 280px;
+        min-width: 0;
+      }
+      .photo {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 4px solid var(--accent);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: var(--panel);
+        font: 13px var(--mono);
+        color: var(--mute);
+        animation: fade 1.6s ease both;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        grid-area: 1/1;
+      }
+      .photo span {
+        grid-area: 1/1;
+      }
+      .card,
+      .frame,
+      .chips li {
+        transition:
+          transform 0.2s,
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .card:hover,
+      .frame:hover,
+      .chips li:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 8px 20px #0003;
+      }
+      nav a {
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      nav a:hover {
+        color: var(--accent);
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .filters button {
+        font: 13px var(--mono);
+        padding: 6px 12px;
+        background: transparent;
+        color: var(--fg);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        cursor: pointer;
+      }
+      .filters button[aria-pressed="true"] {
+        background: var(--violet);
+        border-color: var(--violet);
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      /*  Binary rain background  */
+      #rain {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+      }
+      main section {
+        background: rgba(0, 0, 0, 0.78);
+        padding: 16px;
+        border-radius: 8px;
+      }
+    
+/*  Encoded page titles  */
+.hex { font-size: 14px; }
+.hex svg { flex: none; }
+.hex .word { display: inline-flex; flex-wrap: wrap; gap: 5px; margin-right: 18px; vertical-align: middle; color: var(--aqua); }
+#p-about a,
+#p-about a:visited {
+  color: var(--todo);
+}
+#p-about a:hover {
+  color: var(--accent);
+}
+
+</style>
+  </head>
+  <body>
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div class="band">
+      <header class="wrap">
+        <h1><span class="ph">Cooper Davis</span></h1>
+        <p>Computer Science Student @ Missouri S&T</p>
+      </header>
+    </div>
+    <nav aria-label="Pages">
+      <div class="wrap">
+        <a href="#about" data-k="about">About Me</a
+        ><a href="#resume" data-k="resume">Resume</a
+        ><a href="#education" data-k="education">Education</a
+        ><a href="#experience" data-k="experience">Work Experience</a
+        ><a href="#projects" data-k="projects">Projects</a
+        ><a href="#ctf" data-k="ctf">CTFs</a
+        ><a href="#photography" data-k="photography">Photography</a
+        ><a href="#involvement" data-k="involvement">Campus</a>
+      </div>
+    </nav>
+    <main class="wrap">
+
+
+      
+      <!-- About Me Section -->
+      <section id="p-about">
+        <h2>About Me</h2>
+        <p class="hex" aria-hidden="true" data-chars="letters">Nobhg Zr</p>
+        <div class="intro">
+          <div>
+            <p class="lead">
+              I'm <span class="ph">Cooper Davis</span>, a
+              <span class="ph">Senior Computer Science </span> student interested in
+              <span class="ph"> blue team security roles!</span>.
+            </p>
+            <p>
+              <span class="ph"
+                >[A short paragraph on how you got into cybersecurity and what
+                you're looking for next]</span
+              >
+            </p>
+          </div>
+          <div class="photo">
+            <span>Your photo<br />(me.jpg)</span
+            ><img src="me.jpg" alt="Portrait of me" onerror="this.remove()" />
+          </div>
+        </div>
+
+        <h3>Programming, Querying, and Scripting Languages</h3>
+        <ul class="chips">
+          <li><span class="ph">Python</span></li>
+          <li><span class="ph">C++</span></li>
+          <li><span class="ph">Bash</span></li>
+          <li><span class="ph">HTML</span></li>
+          <li><span class="ph">CSS</span></li>
+          <li><span class="ph">SQL</span></li>
+        </ul>
+
+        <h3>Certifications</h3>
+        <ul class="chips">
+          <li><span class="ph"><a href="https://cp.certmetrics.com/cisco/en/public/verify/credential/f3cdc16d676c4b8db2dc38297d992511">Cisco Certified Network Associate Cyber Ops (CCNA)</a></span></li>
+          <li><span class="ph"><a href="https://learn.nvidia.com/certificates?id=lzO_WdmWT9Srpk_AK4k0_A">NVDIA Fundamentals of Deep Learning</a></span></li>
+           <li><span class="ph"><a href="https://www.giac.org/certified-professional/Cooper-Davis/232048">SANS GIAC Foundational Cybersecurity Technologies (GFACT)</a></span></li>
+        </ul>
+
+        <h3>Cyber tools and Operating Systems</h3>
+        <ul class="chips">
+          <li><span class="ph">Kali Linux</span></li>
+          <li><span class="ph">Windows(7/10/11)</span></li>
+          <li><span class="ph">Ubuntu</span></li>
+          <li><span class="ph">Nmap</span></li>
+          <li><span class="ph">Wireshark</span></li>
+          <li><span class="ph">Nessus</span></li>
+          <li><span class="ph">Burp Suite</span></li>
+          <li><span class="ph">Metasploitable</span></li>
+        </ul>
+
+        <h3>Contact</h3>
+        <p>
+          Email: <span class="ph">cooperdavis5121@gmail.com</span><br />
+          GitHub:<span class="ph"><a href="https://github.com/cooperdavis5121"> cooperdavis5121</a></span><br />
+          LinkedIn:<span class="ph"><a href="https://www.linkedin.com/in/cooper-b-davis/"> Cooper Davis</a></span>
+        </p>
+      </section>
+
+
+
+
+
+
+      
+      <!-- Resume Section -->
+      <section id="p-resume">
+        <h2>Resume</h2>
+        <p class="hex" aria-hidden="true" data-chars="0123456789abcdef">52 65 73 75 6d 65</p>
+        <p>
+          <span class="ph"><a href="Cooper_Davis_Resume.pdf">Download Resume</a></span>
+        </p>
+        <article class="entry">
+          <h3>Summary</h3>
+          <p class="meta"><span class="ph">[Target role]</span></p>
+          <ul>
+            <li>
+              <span class="ph">[Two-line summary of your strengths]</span>
+            </li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>Highlights</h3>
+          <p class="meta">Most relevant first</p>
+          <ul>
+            <li><span class="ph">[Strongest project]</span></li>
+            <li><span class="ph">[Best CTF result]</span></li>
+            <li><span class="ph">[Certification or award]</span></li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Education Section -->
+      <section id="p-education">
+        <h2>Education</h2>
+        <p class="hex" aria-hidden="true" data-chars="01234567">105 144 165 143 141 164 151 157 156</p>
+        <article class="entry">
+          <h3><span class="ph">Missouri University of Science and Technology, Rolla MO</span></h3>
+          <p class="meta">
+            <span class="ph">Bachelor of Science, Computer Science, Expected Graduation: May 2028</span> 
+          </p>
+          <ul>
+            <li>
+              <span class="ph">GPA: 4.0, Dean's List</span>
+            </li>
+          </ul>
+        </article>
+
+        <h3>Fall 2026 Classes</h3>
+        <div class="scroll">
+          <table>
+            <tr>
+              <th>Course</th>
+              <th>Relevant Skills or Knowledge</th>
+            </tr>
+            <tr>
+              <td><span class="ph">BIO SCI 1163 Biotech in Film</span></td>
+              <td><span class="ph">N/A (Needed a science elective)</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 4090: Capstone 1</span></td>
+              <td><span class="ph">Project development and team collaboration. Game design and implementation in Unity</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 4610: Computer Security</span></td>
+              <td><span class="ph">Learned fundamentals of computer security, including cryptography, network security, and secure coding practices</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 5602: Intro to Cryptography</span></td>
+              <td><span class="ph">Introduced to cryptographic principles, including symmetric and asymmetric encryption, hashing, digital signatures, key managment, cryptocurrency, and post-quantum cryptography. </span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 5603: Internet Security </span></td>
+              <td><span class="ph">Introduced to network security principles using GNS3 and  Cisco 3600 Series router simulations</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 5604: Ethical Hacking </span></td>
+              <td><span class="ph">Learned fundamentals of ethical hacking, including penetration testing, vulnerability assessment, and exploitation techniques with various tools and frameworks installed in Kali Linux on Metasploitable, Windows XP, Windows 7, Windows 10, and Ubuntu Linux virtual machines</span></td>
+            </tr>
+
+          </table>
+        </div>
+        
+        <h3>Summer 2026 Classes</h3>
+        <div class="scroll">
+          <table>
+             <tr>
+              <th>Course</th>
+              <th>Relevant Skills or Knowledge</th>
+               <tr>
+              <td><span class="ph">PHYSICS 2145: Physics 2</span></td>
+              <td><span class="ph">Studied the principles of electricity and magnetism, including circuits, electromagnetic fields, and wave propagation</span></td>
+            </tr>
+          </table>
+        </div>
+
+
+        <h3>Spring 2026 Classes</h3>
+        <div class="scroll">
+          <table>
+             <tr>
+              <th>Course</th>
+              <th>Relevant Skills or Knowledge</th>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 3500: Programming Language and Translators</span></td>
+              <td><span class="ph">Implemented basic programming language translators, including lexical analysis, parsing, and code generation techniques</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 3610: Introduction to Computer Networks</span></td>
+              <td><span class="ph">Learned the fundamentals of computer networks through the OSI model and basic networking protocols such as TCP/IP, UDP, and HTTP</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 3803: Introduction to Computer Organization and Design</span></td>
+              <td><span class="ph">Learned the fundamentals of computer organization and design, including CPU architecture, memory hierarchy, and instruction set design</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 4010: Seminar</span></td>
+              <td><span class="ph">Participated in seminars covering advanced topics in computer science, including research discussions, presentations, and critical analysis of current trends and technologies</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 5480: Deep Learning </span></td>
+              <td><span class="ph">Learned the fundamentals of deep learning, including neural network architectures, training techniques, and applications in computer vision and natural language processing. Created a project implementing a custom model against modern models on a employee burnout dataset.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">PHILOS 3235: Buissnes Ethics </span></td>
+              <td><span class="ph">Ethics Elective :) </span></td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>Fall 2025 Classes</h3>
+        <div class="scroll">
+          <table>
+            <tr>
+              <th>Course</th>
+              <th>Relevant Skills or Knowledge</th>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 2200: Theory of Computer Science </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 2300: Intro to Files and Databases</span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 2500 + 2580: Algorithms and Lab </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 3800: Operating Systems</span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">STAT 3115: Engineering Statistics </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+          </table>
+        </div>
+        
+        <h3>Summer 2026 Classes</h3>
+        <div class="scroll">
+          <table>
+             <tr>
+              <th>Course</th>
+              <th>Relevant Skills or Knowledge</th>
+            </tr>
+            <tr>
+              <td><span class="ph">CS 1575 and 1585: Data Structures and Lab</span></td>
+              <td><span class="ph">Learned and implemented fundamental data structures such as arrays, linked lists, stacks, queues, trees, and graphs, along with their associated algorithms</span></td>
+            </tr>
+          </table>
+        </div>
+
+
+        <h3>Spring 2025 Classes</h3>
+        <div class="scroll">
+          <table>
+            <tr>
+              <th>Course</th>
+              <th>Relevant Skills or Knowledge</th>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP ENG 3150 Intro Micro Embed Design </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 1200: Discrete Math For Cmp Sc</span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 1570 + 1580: C++ and Lab </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">ENGLISH 1221: Amer Lit: 1600 To 1865</span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">MATH 3108: Linear Algebra I </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+          </table>
+        </div>
+
+
+        <h3>Fall 2024 Classes</h3>
+        <div class="scroll">
+          <table>
+             <tr>
+              <th>Course</th>
+              <th>Relevant Skills or Knowledge</th>
+            </tr>
+            <tr>
+              <td><span class="ph">BIO SCI 1113 + 1219: General Biology + Lab </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP ENG 2210: Intro to Digital Logic</span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">COMP SCI 1500: Python (Computational Problem Solving) </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">FR ENG 1100: Freshman Engineering</span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">MATH 1215: Calculus II </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>High School Dual Credit Classes</h3>
+        <div class="scroll">
+          <table>
+             <tr>
+              <th>Course</th>
+              <th>Relevant Skills or Knowledge</th>
+            </tr>
+            <tr>
+              <td><span class="ph">CHEM 1301: General Chemistry I </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">ENGLISH 1120 + 1160: Exposition & Argumentation + Writing And Research</span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">HISTORY 1100: Western Civilization </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">IS&T 1310: Computing Experience </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">IS&T 1311: Computing Principles </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">IS&T 1312:Programming Exposure </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">MATH 1140: College Algebra </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">MATH 1214: Calculus I </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="ph">PHYSICS 1145: Physics I </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+             <tr>
+              <td><span class="ph">POL SCI 1200:American Government </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+             <tr>
+              <td><span class="ph">PSYCH 1101: General Psychology </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+             <tr>
+              <td><span class="ph">SP&M S 1185: Principles Of Speech </span></td>
+              <td><span class="ph">AAA</span></td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+
+
+
+
+
+      <!-- Work Experience Section -->
+      <section id="p-experience">
+        <h2>Work Experience</h2>
+        <p class="hex" aria-hidden="true"><span class="word"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 3L10 18L18 3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="7" r="2.2" fill="currentColor"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 2H18M2 18H18M2 2V18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 2H18M2 2V18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 18H18M2 2V18M18 2V18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/></svg></span><span class="word"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 2H18M2 18H18M2 2V18M18 2V18" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 2L18 10L3 18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="10" r="2.2" fill="currentColor"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 2H18M18 2V18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 2H18M2 18H18M2 2V18M18 2V18" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 2H18M2 2V18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 2H18M2 2V18" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 2H18M2 18H18M2 2V18M18 2V18" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 2H18M2 18H18M2 2V18M18 2V18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 18H18M2 2V18" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 2H18M2 18H18M2 2V18M18 2V18" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></p>
+       
+        <article class="entry">
+          <h3><span class="ph">SAP Analyst Intern</span></h3>
+          <p class="meta"><span class="ph">Olin Corporation Jun 2026 - Aug 2026</span></p>
+          <ul>
+            <li><span class="ph">Created a dynamic working capital dashboard in SAP Analytics Cloud, improving financial visibility and enabling faster decision-making for stakeholders</span></li>
+            <li><span class="ph">Developed a transportation management report based on business specifications through SAP Data Analytics</span></li>
+            <li><span class="ph">Re‑imagined and migrated legacy financial reports into SAP Analytics Cloud</span></li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <h3><span class="ph">Cybersecurity Intern</span></h3>
+          <p class="meta"><span class="ph">CoxHealth Jun 2025 - Aug 2025</span></p>
+          <ul>
+            <li><span class="ph">Evaluated third-party security practices to support risk management</span></li>
+            <li><span class="ph">Developed configuration profiles to standardize Apple device setup across the organization</span></li>
+            <li><span class="ph">Audited browser extension policies to enhance regulatory compliance and enforce security standards</span></li>
+            <li><span class="ph">Analyzed security events to detect patterns and support incident response</span></li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <h3><span class="ph">IT Intern</span></h3>
+          <p class="meta"><span class="ph">Republic Schools District May 2023 - Aug 2024</span></p>
+          <ul>
+            <li><span class="ph">Tested and re-imaged all district-issued Chromebooks</span></li>
+            <li><span class="ph">Assisted faculty and staff with IT classroom set-up and maintenance</span></li>
+            <li><span class="ph">Fixed physical and digital issues with faulty devices</span></li>
+          </ul>
+        </article>
+      </section>
+
+
+
+
+
+
+
+      <!-- Personal Projects Section -->
+      <section id="p-projects">
+        <h2>Personal Projects</h2>
+        <p class="hex" aria-hidden="true" data-chars="01">01010000 01100101 01110010 01110011 01101111 01101110 01100001 01101100 00100000 01010000 01110010 01101111 01101010 01100101 01100011 01110100 01110011</p>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" aria-pressed="true">All</button
+          ><button type="button" aria-pressed="false">Machine learning</button
+          ><button type="button" aria-pressed="false">Software</button
+          ><button type="button" aria-pressed="false">Networking</button
+          ><button type="button" aria-pressed="false">Incident report</button
+          ><button type="button" aria-pressed="false">Game development</button>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <p class="meta">Machine learning</p>
+            <h3>Deep Learning Project</h3>
+            <dl>
+              <dt>What it does</dt>
+              <dd><span class="ph">[One or two sentences]</span></dd>
+              <dt>Tools</dt>
+              <dd><span class="ph">[Languages, hardware, libraries]</span></dd>
+              <dt>What I learned</dt>
+              <dd>
+                <span class="ph">[A challenge and how you solved it]</span>
+              </dd>
+              <dt>Link</dt>
+              <dd><span class="ph">[GitHub or demo]</span></dd>
+            </dl>
+          </article>
+          <article class="card">
+            <p class="meta">Software</p>
+            <h3>Spotify Controller</h3>
+            <dl>
+              <dt>What it does</dt>
+              <dd><span class="ph">[One or two sentences]</span></dd>
+              <dt>Tools</dt>
+              <dd><span class="ph">[Languages, hardware, libraries]</span></dd>
+              <dt>What I learned</dt>
+              <dd>
+                <span class="ph">[A challenge and how you solved it]</span>
+              </dd>
+              <dt>Link</dt>
+              <dd><span class="ph">[GitHub or demo]</span></dd>
+            </dl>
+          </article>
+          <article class="card">
+            <p class="meta">Networking</p>
+            <h3>Raspberry Pi Ad Blocker and VPN</h3>
+            <dl>
+              <dt>What it does</dt>
+              <dd><span class="ph">[One or two sentences]</span></dd>
+              <dt>Tools</dt>
+              <dd><span class="ph">[Languages, hardware, libraries]</span></dd>
+              <dt>What I learned</dt>
+              <dd>
+                <span class="ph">[A challenge and how you solved it]</span>
+              </dd>
+              <dt>Link</dt>
+              <dd><span class="ph">[GitHub or demo]</span></dd>
+            </dl>
+          </article>
+          <article class="card">
+            <p class="meta">Incident report</p>
+            <h3>Micah Malware Incident</h3>
+            <dl>
+              <dt>What happened</dt>
+              <dd><span class="ph">[Symptoms and how it was noticed]</span></dd>
+              <dt>Investigation</dt>
+              <dd><span class="ph">[Tools used and evidence found]</span></dd>
+              <dt>Containment and cleanup</dt>
+              <dd><span class="ph">[Steps taken]</span></dd>
+              <dt>Lessons</dt>
+              <dd><span class="ph">[How to prevent it next time]</span></dd>
+            </dl>
+          </article>
+          <article class="card">
+            <p class="meta">Game development</p>
+            <h3>VR Game</h3>
+            <dl>
+              <dt>What it does</dt>
+              <dd><span class="ph">[One or two sentences]</span></dd>
+              <dt>Tools</dt>
+              <dd><span class="ph">[Languages, hardware, libraries]</span></dd>
+              <dt>What I learned</dt>
+              <dd>
+                <span class="ph">[A challenge and how you solved it]</span>
+              </dd>
+              <dt>Link</dt>
+              <dd><span class="ph">[GitHub or demo]</span></dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+
+
+
+
+
+
+      <!-- Capture The Flag (CTF) Section -->
+      <section id="p-ctf">
+        <h2>CTFs</h2>
+        <p class="hex" aria-hidden="true" data-chars="0123456789abcdef">43 54 46 73</p>
+        <h3>My own CTF</h3>
+        <div class="grid">
+          <article class="card">
+            <p class="meta">Created by me</p>
+            <h3>My CTF</h3>
+            <dl>
+              <dt>Theme</dt>
+              <dd><span class="ph">[Story or setting]</span></dd>
+              <dt>Challenges</dt>
+              <dd><span class="ph">[Categories and count]</span></dd>
+              <dt>Writeups</dt>
+              <dd><span class="ph">[Links to each solution]</span></dd>
+            </dl>
+          </article>
+        </div>
+        <h3>Competitions</h3>
+
+        <div class="grid">
+          <article class="card">
+            <p class="meta">Competition</p>
+            <h3>Huntress CTF 2026</h3>
+            <dl>
+              <dt>Year and placing</dt>
+              <dd><span class="ph">2026, 98th/1602 teams</span></dd>
+              <dt>Favorite challenge</dt>
+              <dd><span class="ph">[Name and category]</span></dd>
+              <dt>Writeup</dt>
+              <dd><span class="ph">[Link, once rules allow]</span></dd>
+            </dl>
+
+          </article>
+          
+          <article class="card">
+            <p class="meta">Competition</p>
+            <h3>NSA Codebreaker Challenge 2026</h3>
+            <dl>
+              <dt>Year and placing</dt>
+              <dd><span class="ph">2026, Problems 2/7</span></dd>
+              <dt>Favorite challenge</dt>
+              <dd><span class="ph">[Name and category]</span></dd>
+              <dt>Writeup</dt>
+              <dd><span class="ph">[Link, once rules allow]</span></dd>
+            </dl>
+          </article>
+
+          <article class="card">
+            <p class="meta">Competition</p>
+            <h3>CyberRoo CTF (2025 Central Area Networking and Security Conference CTF)</h3>
+            <dl>
+              <dt>Year and placing</dt>
+              <dd><span class="ph">2025, 3rd/33 teams</span></dd>
+              <dt>Favorite challenge</dt>
+              <dd><span class="ph">[Name and category]</span></dd>
+              <dt>Writeup</dt>
+              <dd><span class="ph">[Link, once rules allow]</span></dd>
+            </dl>
+          </article>
+
+           </div>
+
+           <div class="grid">
+          <article class="card">
+            <p class="meta">Competition</p>
+            <h3>Huntress CTF 2025</h3>
+            <dl>
+              <dt>Year and placing</dt>
+              <dd><span class="ph">2025, 495th/3469 teams</span></dd>
+              <dt>Favorite challenge</dt>
+              <dd><span class="ph">[Name and category]</span></dd>
+              <dt>Writeup</dt>
+              <dd><span class="ph">[Link, once rules allow]</span></dd>
+            </dl>
+          </article>
+
+  
+
+          <article class="card">
+            <p class="meta">Competition</p>
+            <h3>Huntress CTF 2024</h3>
+            <dl>
+              <dt>Year and placing</dt>
+              <dd><span class="ph">2024, Unknown Ranking</span></dd>
+              <dt>Favorite challenge</dt>
+              <dd><span class="ph">[Name and category]</span></dd>
+              <dt>Writeup</dt>
+              <dd><span class="ph">[Link, once rules allow]</span></dd>
+            </dl>
+          </article>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!--Photography -->
+      <section id="p-photography">
+        <h2>Photography</h2>
+        <p class="hex" aria-hidden="true"><span class="word"><svg viewBox="-2 0 52 54" width="38" height="40"><circle cx="24" cy="19" r="4" fill="currentColor"/><path d="M24 23V39L19 50M24 39L29 50M21 27H27" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(270 21 27)"><path d="M21 27V6" stroke="currentColor" stroke-width="2"/><path d="M21 6h10v10z" fill="#d7262e"/><path d="M21 6v10h10z" fill="#ffd500"/></g><g transform="rotate(0 27 27)"><path d="M27 27V6" stroke="currentColor" stroke-width="2"/><path d="M27 6h10v10z" fill="#d7262e"/><path d="M27 6v10h10z" fill="#ffd500"/></g></svg><svg viewBox="-2 0 52 54" width="38" height="40"><circle cx="24" cy="19" r="4" fill="currentColor"/><path d="M24 23V39L19 50M24 39L29 50M21 27H27" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(225 21 27)"><path d="M21 27V6" stroke="currentColor" stroke-width="2"/><path d="M21 6h10v10z" fill="#d7262e"/><path d="M21 6v10h10z" fill="#ffd500"/></g><g transform="rotate(270 27 27)"><path d="M27 27V6" stroke="currentColor" stroke-width="2"/><path d="M27 6h10v10z" fill="#d7262e"/><path d="M27 6v10h10z" fill="#ffd500"/></g></svg><svg viewBox="-2 0 52 54" width="38" height="40"><circle cx="24" cy="19" r="4" fill="currentColor"/><path d="M24 23V39L19 50M24 39L29 50M21 27H27" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(270 21 27)"><path d="M21 27V6" stroke="currentColor" stroke-width="2"/><path d="M21 6h10v10z" fill="#d7262e"/><path d="M21 6v10h10z" fill="#ffd500"/></g><g transform="rotate(315 27 27)"><path d="M27 27V6" stroke="currentColor" stroke-width="2"/><path d="M27 6h10v10z" fill="#d7262e"/><path d="M27 6v10h10z" fill="#ffd500"/></g></svg><svg viewBox="-2 0 52 54" width="38" height="40"><circle cx="24" cy="19" r="4" fill="currentColor"/><path d="M24 23V39L19 50M24 39L29 50M21 27H27" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(315 21 27)"><path d="M21 27V6" stroke="currentColor" stroke-width="2"/><path d="M21 6h10v10z" fill="#d7262e"/><path d="M21 6v10h10z" fill="#ffd500"/></g><g transform="rotate(0 27 27)"><path d="M27 27V6" stroke="currentColor" stroke-width="2"/><path d="M27 6h10v10z" fill="#d7262e"/><path d="M27 6v10h10z" fill="#ffd500"/></g></svg><svg viewBox="-2 0 52 54" width="38" height="40"><circle cx="24" cy="19" r="4" fill="currentColor"/><path d="M24 23V39L19 50M24 39L29 50M21 27H27" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(270 21 27)"><path d="M21 27V6" stroke="currentColor" stroke-width="2"/><path d="M21 6h10v10z" fill="#d7262e"/><path d="M21 6v10h10z" fill="#ffd500"/></g><g transform="rotate(315 27 27)"><path d="M27 27V6" stroke="currentColor" stroke-width="2"/><path d="M27 6h10v10z" fill="#d7262e"/><path d="M27 6v10h10z" fill="#ffd500"/></g></svg><svg viewBox="-2 0 52 54" width="38" height="40"><circle cx="24" cy="19" r="4" fill="currentColor"/><path d="M24 23V39L19 50M24 39L29 50M21 27H27" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(180 21 27)"><path d="M21 27V6" stroke="currentColor" stroke-width="2"/><path d="M21 6h10v10z" fill="#d7262e"/><path d="M21 6v10h10z" fill="#ffd500"/></g><g transform="rotate(135 27 27)"><path d="M27 27V6" stroke="currentColor" stroke-width="2"/><path d="M27 6h10v10z" fill="#d7262e"/><path d="M27 6v10h10z" fill="#ffd500"/></g></svg><svg viewBox="-2 0 52 54" width="38" height="40"><circle cx="24" cy="19" r="4" fill="currentColor"/><path d="M24 23V39L19 50M24 39L29 50M21 27H27" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(270 21 27)"><path d="M21 27V6" stroke="currentColor" stroke-width="2"/><path d="M21 6h10v10z" fill="#d7262e"/><path d="M21 6v10h10z" fill="#ffd500"/></g><g transform="rotate(90 27 27)"><path d="M27 27V6" stroke="currentColor" stroke-width="2"/><path d="M27 6h10v10z" fill="#d7262e"/><path d="M27 6v10h10z" fill="#ffd500"/></g></svg><svg viewBox="-2 0 52 54" width="38" height="40"><circle cx="24" cy="19" r="4" fill="currentColor"/><path d="M24 23V39L19 50M24 39L29 50M21 27H27" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(180 27 27)"><path d="M27 27V6" stroke="currentColor" stroke-width="2"/><path d="M27 6h10v10z" fill="#d7262e"/><path d="M27 6v10h10z" fill="#ffd500"/></g><g transform="rotate(225 21 27)"><path d="M21 27V6" stroke="currentColor" stroke-width="2"/><path d="M21 6h10v10z" fill="#d7262e"/><path d="M21 6v10h10z" fill="#ffd500"/></g></svg><svg viewBox="-2 0 52 54" width="38" height="40"><circle cx="24" cy="19" r="4" fill="currentColor"/><path d="M24 23V39L19 50M24 39L29 50M21 27H27" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(270 21 27)"><path d="M21 27V6" stroke="currentColor" stroke-width="2"/><path d="M21 6h10v10z" fill="#d7262e"/><path d="M21 6v10h10z" fill="#ffd500"/></g><g transform="rotate(0 27 27)"><path d="M27 27V6" stroke="currentColor" stroke-width="2"/><path d="M27 6h10v10z" fill="#d7262e"/><path d="M27 6v10h10z" fill="#ffd500"/></g></svg><svg viewBox="-2 0 52 54" width="38" height="40"><circle cx="24" cy="19" r="4" fill="currentColor"/><path d="M24 23V39L19 50M24 39L29 50M21 27H27" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(225 21 27)"><path d="M21 27V6" stroke="currentColor" stroke-width="2"/><path d="M21 6h10v10z" fill="#d7262e"/><path d="M21 6v10h10z" fill="#ffd500"/></g><g transform="rotate(270 27 27)"><path d="M27 27V6" stroke="currentColor" stroke-width="2"/><path d="M27 6h10v10z" fill="#d7262e"/><path d="M27 6v10h10z" fill="#ffd500"/></g></svg><svg viewBox="-2 0 52 54" width="38" height="40"><circle cx="24" cy="19" r="4" fill="currentColor"/><path d="M24 23V39L19 50M24 39L29 50M21 27H27" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(315 21 27)"><path d="M21 27V6" stroke="currentColor" stroke-width="2"/><path d="M21 6h10v10z" fill="#d7262e"/><path d="M21 6v10h10z" fill="#ffd500"/></g><g transform="rotate(90 27 27)"><path d="M27 27V6" stroke="currentColor" stroke-width="2"/><path d="M27 6h10v10z" fill="#d7262e"/><path d="M27 6v10h10z" fill="#ffd500"/></g></svg></span></p>
+        <p>A place for your favorite shots. Replace each frame with a photo.</p>
+        <div class="grid">
+          <figure>
+            <div class="frame">Photo</div>
+            <figcaption><span class="ph">[Caption]</span></figcaption>
+          </figure>
+          <figure>
+            <div class="frame">Photo</div>
+            <figcaption><span class="ph">[Caption]</span></figcaption>
+          </figure>
+          <figure>
+            <div class="frame">Photo</div>
+            <figcaption><span class="ph">[Caption]</span></figcaption>
+          </figure>
+          <figure>
+            <div class="frame">Photo</div>
+            <figcaption><span class="ph">[Caption]</span></figcaption>
+          </figure>
+          <figure>
+            <div class="frame">Photo</div>
+            <figcaption><span class="ph">[Caption]</span></figcaption>
+          </figure>
+          <figure>
+            <div class="frame">Photo</div>
+            <figcaption><span class="ph">[Caption]</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+
+
+
+
+      <!-- Involvement on Campus Section -->
+      <section id="p-involvement">
+        <h2>Involvement on Campus</h2>
+        <p class="hex" aria-hidden="true" data-chars=".-">.. -. ...- --- .-.. ...- . -- . -. - / --- -. / -.-. .- -- .--. ..- ...</p>
+        <article class="entry">
+          <h3><span class="ph">Association of Computing and Machinery (ACM) CyberSecurity Club</span></h3>
+          <p class="meta"><span class="ph">President, Jan 2026 - Dec 2026</span></p>
+          <ul>
+            <li><span class="ph">Organized and led cybersecurity workshops and meetings for club members</span></li>
+            <li><span class="ph">Managed weekly meetings for general body and exeuctive teams to ensure smooth club operations</span></li>
+            <li><span class="ph">Worked alongside the main ACM organization to coordinate events and initiatives</span></li>
+          </ul>
+          <p class="meta"><span class="ph">Vice President, Aug 2025 - Dec 2025</span></p>
+          <ul>
+            <li><span class="ph">Assisted in organizing cybersecurity workshops and meetings for club members</span></li>
+            <li><span class="ph">Participated in national cybersecurity competitions</span></li>
+          </ul>
+          <p class="meta"><span class="ph">Special Projects Officer, Jan 2025 - May 2025</span></p>
+          <ul>
+            <li><span class="ph">Planned and executed special cybersecurity projects for the club</span></li>
+            <li><span class="ph">Coordinated with club members to participate in cybersecurity competitions</span></li>
+          </ul>
+          <p class="meta"><span class="ph">Member, Aug 2024 - Present</span></p>
+        </article>
+        <article class="entry">
+          <h3><span class="ph">Delta Sigma Phi</span></h3>
+          <p class="meta"><span class="ph">Historian, Aug 2026 - Dec 2026</span></p>
+          <ul>
+            <li><span class="ph">Photographed and documented fraternity events and activities</span></li>
+            <li><span class="ph">Designed the fraternitys composite photo for the academic year</span></li>
+          </ul>
+          <p class="meta"><span class="ph">Treasurer, Aug 2025 - May 2026</span></p>
+          <ul>
+            <li><span class="ph">Managed the financial operations and budgeting for the fraternity</span></li>
+            <li><span class="ph">Calculated and tracked the fraternity's budget and expenses throughout the academic year</span></li>
+            <li><span class="ph">Worked alongside the Alumin Corporation Board on financial planning and strategic initiatives for the fraternity</span></li>
+          </ul>
+          <p class="meta"><span class="ph">Member, Aug 2024 - Present</span></p>
+        </article>
+      </section>
+
+
+
+    </main>
+    <script>
+
+
+
+      // Tabs: show one page at a time, only one section visible based on the current hash in the URL
+      const links = document.querySelectorAll("nav a");
+      const pages = document.querySelectorAll("main section");
+      const reduceMotion = matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      function showPage() {
+        let name = location.hash.slice(1);
+        if (!document.getElementById("p-" + name)) name = "about";
+
+        pages.forEach((page) => {
+          page.hidden = page.id !== "p-" + name;
+        });
+
+        links.forEach((link) => {
+          if (link.dataset.k === name)
+            link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+      }
+
+      // Encoded line under each title: scramble, then settle 
+      let decodeTimer;
+
+      function decodeTitle() {
+  const line = document.querySelector("section:not([hidden]) .hex");
+  clearInterval(decodeTimer);
+  // picture codes (pigpen and flags) have no data-chars, so they are not scrambled
+  if (reduceMotion || !line || !line.dataset.chars) return;
+
+  if (!line.dataset.value) line.dataset.value = line.textContent.trim();
+  const value = line.dataset.value;
+  const isRot13 = line.dataset.chars === "letters";
+  const chars = isRot13 ? "abcdefghijklmnopqrstuvwxyz" : line.dataset.chars;
+  let settled = 0;
+
+  decodeTimer = setInterval(() => {
+    settled += Math.ceil(value.length / 30);
+    const scrambled = value
+      .slice(settled)
+      .replace(/[^ \/]/g, () => chars[(Math.random() * chars.length) | 0]);
+    line.textContent = value.slice(0, settled) + scrambled;
+    if (settled >= value.length) clearInterval(decodeTimer);
+  }, 35);
+}
+
+
+      // Project filter buttons: show/hide projects based on category
+      const filterButtons = document.querySelectorAll(".filters button");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const category = button.textContent;
+
+          filterButtons.forEach((other) => {
+            other.setAttribute("aria-pressed", other === button);
+          });
+
+          document.querySelectorAll("#p-projects .card").forEach((card) => {
+            const cardCategory = card.querySelector(".meta").textContent;
+            card.hidden = category !== "All" && cardCategory !== category;
+          });
+        });
+      });
+
+     // Background: falling ones and zeros 
+      const canvas = document.getElementById("rain");
+      const pen = canvas.getContext("2d");
+      const SIZE = 16; 
+      const TRAIL = 12; 
+      let streaks = [];
+
+      function newStreak(x, startY) {
+        return {
+          x: x,
+          y: startY,
+          speed: 5 + Math.random() * 4, // Changes speed of falling digits
+          digits: Array.from({ length: TRAIL }, () =>
+            Math.random() < 0.5 ? "0" : "1",
+          ),
+        };
+      }
+
+      function setupRain() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        streaks = [];
+        for (let x = 10; x < canvas.width; x += 50) {
+          streaks.push(newStreak(x, Math.random() * (canvas.height / SIZE)));
+        }
+        drawRain(0);
+      }
+
+      function drawRain(seconds) {
+        pen.clearRect(0, 0, canvas.width, canvas.height);
+        pen.font = SIZE + "px monospace";
+
+        streaks.forEach((streak, i) => {
+          streak.y += streak.speed * seconds;
+
+          streak.digits.forEach((digit, step) => {
+            // the lowest digit is brightest, and the ones above it fade out, AI assited to get this color affect correctly
+            pen.fillStyle =
+              "rgba(63, 240, 224, " + 0.45 * (1 - step / TRAIL) + ")";
+            pen.fillText(digit, streak.x, (streak.y - step) * SIZE);
+          });
+
+          // once it leaves the bottom, start again above the top
+          if ((streak.y - TRAIL) * SIZE > canvas.height) {
+            streaks[i] = newStreak(streak.x, -Math.random() * 20);
+          }
+        });
+      }
+
+      let lastTime = 0;
+
+      function animate(time) {
+        drawRain(Math.min((time - lastTime) / 1000, 0.1));
+        lastTime = time;
+        requestAnimationFrame(animate);
+      }
+
+      // Start everything 
+      window.addEventListener("hashchange", () => {
+        showPage();
+        decodeTitle();
+      });
+      window.addEventListener("resize", setupRain);
+
+      showPage();
+      decodeTitle();
+      setupRain();
+      if (!reduceMotion) requestAnimationFrame(animate);
+    </script>
+  </body>
+</html>
